@@ -1,0 +1,45 @@
+-- Active: 1756951287339@@127.0.0.1@1521
+-- =============================================
+-- SCRIPT 1: CREACIÓN DE ESQUEMA DE BASE DE DATOS
+-- Sistema de Gestión Académica
+-- =============================================
+
+-- Crear el usuario propietario del esquema
+CREATE USER ACADEMIC_OWNER IDENTIFIED BY "Owner2025!"
+DEFAULT TABLESPACE USERS
+TEMPORARY TABLESPACE TEMP
+QUOTA UNLIMITED ON USERS;
+
+-- Otorgar privilegios necesarios al propietario
+GRANT CONNECT TO ACADEMIC_OWNER;
+GRANT RESOURCE TO ACADEMIC_OWNER;
+GRANT CREATE SESSION TO ACADEMIC_OWNER;
+GRANT CREATE TABLE TO ACADEMIC_OWNER;
+GRANT CREATE VIEW TO ACADEMIC_OWNER;
+
+-- Crear usuario para operaciones
+CREATE USER ACADEMIC_USER IDENTIFIED BY "User2025!"
+DEFAULT TABLESPACE USERS
+TEMPORARY TABLESPACE TEMP
+QUOTA 100M ON USERS;
+
+-- Privilegios para el usuario operacional
+GRANT CONNECT TO ACADEMIC_USER;
+GRANT CREATE SESSION TO ACADEMIC_USER;
+
+-- Mostrar usuarios creados
+SELECT USERNAME, CREATED, DEFAULT_TABLESPACE 
+FROM DBA_USERS 
+WHERE USERNAME IN ('ACADEMIC_OWNER', 'ACADEMIC_USER')
+ORDER BY USERNAME;
+
+COMMIT;
+
+-- =============================================
+-- SCRIPT 2: CREACIÓN DE TABLAS, RELACIONES Y RESTRICCIONES
+-- Usuario Propietario: ACADEMIC_OWNER
+-- Sistema de Gestión Académica
+-- =============================================
+
+-- Mostrar usuario actual
+SELECT USER AS USUARIO_ACTUAL FROM DUAL;
